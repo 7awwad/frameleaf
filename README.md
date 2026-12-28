@@ -1,0 +1,26 @@
+# Frameleaf
+
+**V1** — A local creative chat for image and video requests. Use a starter prompt or write a brief, add an optional HTTPS image reference, answer clarification or approval prompts, view media inline and refine it in the same conversation. Reopen projects in this browser and check progress after refreshing.
+
+**V2, in priority order**
+1. Durable asset storage so a creator can return after a signed link expires.
+2. Direct uploads so private images need no public URL.
+3. Authenticated workspaces and quotas so teams can share work without sharing billing access.
+
+[One-page product note](PRODUCT.md)
+
+## Run locally
+
+Use Node 24 and npm. Run `npm ci`. Create a local `.env` containing `FAL_KEY=your_key_here` with an AGENT-permission fal key and available credit. Optionally set PORT (default 3784). Run `npm start` and open http://127.0.0.1:3784. Restart after changing the environment. Never commit the key.
+
+Choose the teapot example and press Create. Answer any questions, inspect the returned image, then ask for softer lighting. Reopen the project after refreshing. Save important originals promptly. Generations and agent calls may cost money. The app does not enforce a dollar cap. Configure account spending limits before use.
+
+## Implementation and verification
+
+The browser posts to one local Node endpoint. The [fal Agent SDK](https://fal.ai/docs/documentation/agent/sdk/quickstart) creates a response for each new turn. Polling retrieves the same response by ID. Answers reference an existing input request. Only the server reads credentials. Text renders as plain text. URLs supplied as references are shared with fal. Browser history persists in localStorage and is visible to other users of that browser profile.
+
+Single-user development server only. Do not expose it publicly. A hosted deployment needs authentication, per-user ownership checks and rate limits. Closing a tab does not cancel a fal job.
+
+Run `npm test` for five offline adapter tests with simulated responses. Live generation needs a separately funded key.
+
+AI disclosure — OpenAI Codex generated the implementation, tests and documentation and ran local checks.
