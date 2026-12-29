@@ -3,12 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { createFalClient } from '@fal-ai/client'
 import { handle } from './studio.js'
 
-const agent = process.env.FAL_KEY ? createFalClient().agent : null
-const port = Number(process.env.PORT || 3784)
-const host = '127.0.0.1:' + port
 const routes = {'/':'text/html','/app.js':'text/javascript','/style.css':'text/css'}
-let busy = false
-createServer(async (req,res)=>{
+export function studioServer(agent){
+ let busy = false
+ return createServer(async (req,res)=>{
+  const host = '127.0.0.1:' + req.socket.localPort
   const fail = (status,message)=>{res.writeHead(status);res.end(JSON.stringify({error:message}))}
   res.setHeader('Cache-Control','no-store')
   res.setHeader('Referrer-Policy','no-referrer')
@@ -37,4 +36,11 @@ createServer(async (req,res)=>{
     if(e instanceof RangeError || e instanceof SyntaxError) return fail(400,'Check your prompt and use a public HTTPS image URL.')
     fail(502,'Could not confirm the fal response. Check credentials, credit and ongoing jobs before retrying.')
   }finally{busy=false}
-}).listen(port,'127.0.0.1',()=>console.log('Frameleaf at http://'+host))
+ })
+}
+
+if(import.meta.main){
+  const agent = process.env.FAL_KEY ? createFalClient().agent : null
+  const port = Number(process.env.PORT || 3784)
+  studioServer(agent).listen(port,'127.0.0.1',()=>console.log('Frameleaf at http://127.0.0.1:'+port))
+}

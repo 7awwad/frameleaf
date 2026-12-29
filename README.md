@@ -21,6 +21,6 @@ The browser posts to one local Node endpoint. The [fal Agent SDK](https://fal.ai
 
 Single-user development server only. Do not expose it publicly. A hosted deployment needs authentication, per-user ownership checks and rate limits. Closing a tab does not cancel a fal job.
 
-Run `npm test` for five offline adapter tests with simulated responses. Live generation needs a separately funded key.
+Run `npm test` for five adapter tests and two local HTTP tests. These use simulated responses, including a clarification followed by a video result. Live generation needs a separately funded key.
 
 AI disclosure — OpenAI Codex generated the implementation, tests and documentation and ran local checks.
