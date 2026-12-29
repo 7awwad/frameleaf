@@ -1,6 +1,6 @@
 # Frameleaf — a short path from brief to revision
 
-**V1** supports a prompt, optional reference image URL, progress updates, agent questions and approvals, inline media, follow-up edits and local history.
+**V1** supports a prompt, optional reference image URL, progress updates, agent questions and approvals, inline media, follow-up edits and local history through a locally configured fal Agent server. A separate browser-only poster tool lets visitors try revisions and export a landscape without credentials.
 
 **V2** starts with durable media storage because temporary links break old projects. Next come direct uploads to avoid asking users to host their images. Third, authenticated workspaces with quotas would make shared use practical.
 

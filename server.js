@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { createFalClient } from '@fal-ai/client'
 import { handle } from './studio.js'
 
-const routes = {'/':'text/html','/app.js':'text/javascript','/style.css':'text/css'}
+const routes = {'/':'text/html','/app.js':'text/javascript','/print.js':'text/javascript','/style.css':'text/css'}
 export function studioServer(agent){
  let busy = false
  return createServer(async (req,res)=>{

@@ -1,3 +1,4 @@
+import {recipe,paint} from './print.js'
 const $=s=>document.querySelector(s)
 const thread=$('section'), prompt=$('textarea'), image=$('input'), notice=$('#notice')
 const projects=JSON.parse(localStorage.getItem('frameleaf')||'[]')
@@ -19,14 +20,23 @@ function save(){
   try{localStorage.setItem('frameleaf',JSON.stringify(projects))}
   catch{notice.textContent='Browser storage full. History may disappear on refresh.'}
 }
+const mode=$('#mode')
+const local=location.hostname==='127.0.0.1'
+const hostedHelp='Run the repository locally with your own fal AGENT key to use this mode. Poster lab works here without a key.'
 function openProject(p){
   if(busy)return
   current=p
+  mode.value=p.mode||'fal'
+  const print=mode.value==='print'
+  $('#attach').hidden=print
+  prompt.placeholder=print?'Try a coast, peaks or dunes. Add a palette and a title in quotes…':'Describe an image or video, or ask for a change…'
+  notice.textContent=print?'Drawn here in your browser with code. No AI or credits used.':local?'Uses fal credits. Prompts and references go to fal.':hostedHelp
   prompt.value=image.value=''
   image.hidden=true
   render()
 }
-$('#new').onclick=()=>openProject({turns:[]})
+$('#new').onclick=()=>openProject({turns:[],mode:mode.value})
+mode.onchange=$('#new').onclick
 $('#attach').onclick=()=>{image.hidden=!image.hidden;if(image.hidden)image.value='';else image.focus()}
 function ask(parent,turn){
   const {pending:p,id}=turn
@@ -68,14 +78,42 @@ function render(){
   for(const p of projects)button($('nav'),p.turns[0].prompt,()=>openProject(p),p===current?'active':'')
   thread.replaceChildren()
   if(!current.turns.length){
+    if(mode.value==='print'){
+      el(thread,'h1','Where to next?')
+      el(thread,'p','Pick a landscape to start. Change the palette, rename your print or remix the view.')
+      const gallery=el(thread,'div','','gallery')
+      for(const sample of ['Jade coast "Low Tide"','Ember dunes "Drift"','Night peaks "Blue Hour"']){
+        const b=button(gallery,'',()=>{prompt.value=sample;prompt.focus()},'sample')
+        paint(el(b,'canvas'),recipe(sample))
+        el(b,'span',sample.split(' "')[0]+' ↗')
+      }
+    }else{
     el(thread,'h1','What do you see?')
     el(thread,'p','Start with a subject, a setting and a little direction. Try a brief below.')
     for(const text of ['Create a studio photo of a jade teapot in warm afternoon light.','Make a short video of a paper boat drifting through a rain puddle.'])
       button(thread,text,()=>{prompt.value=text;prompt.focus()},'example')
+    if(!local){
+      const help=el(thread,'a','Open source and local setup ↗')
+      help.href='https://github.com/7awwad/frameleaf'
+      help.target='_blank'
+      help.rel='noopener noreferrer'
+    }
+    }
   }
   for(const t of current.turns){
     el(thread,'div',t.prompt,'user')
     const a=el(thread,'article',t.text||'')
+    if(t.print){
+      const canvas=paint(el(a,'canvas'),t.print)
+      canvas.setAttribute('aria-label',t.print.title+' · '+t.print.palette+' '+t.print.scene)
+      button(a,'Download PNG',()=>{
+        const link=document.createElement('a')
+        link.download='Frameleaf-'+t.print.scene+'.png'
+        link.href=canvas.toDataURL()
+        link.click()
+      },'answer')
+      for(const label of ['Jade','Ember','Night','Remix'])button(a,label,()=>makePrint(label,t.print))
+    }
     for(const f of t.files||[]){
       const m=el(a,f.type==='video'?'video':'img')
       m.src=f.url
@@ -96,7 +134,22 @@ function render(){
   const last=current.turns.at(-1)
   $('#send').disabled=busy||!!(last&&!last.error&&last.phase!=='finished')
   $('#new').disabled=busy
+  mode.disabled=busy
+  if(!local&&mode.value==='fal')$('#send').disabled=true
   thread.scrollTop=thread.scrollHeight
+}
+function makePrint(text,base=current.turns.at(-1)?.print){
+  const print=recipe(text,base)
+  if(!print.scene){
+    notice.textContent='Choose coast, dunes or peaks. Put your title in quotes, for example: Jade coast "Malabar".'
+    return
+  }
+  if(!projects.includes(current))projects.unshift(current)
+  current.turns.push({prompt:text,phase:'finished',print})
+  prompt.value=''
+  notice.textContent='Print saved in this browser. Try “Night”, “Remix” or a new title in quotes.'
+  save()
+  render()
 }
 async function run(turn,data){
   if(busy)return
@@ -118,7 +171,7 @@ async function run(turn,data){
       current.conversation=next.conversation
       save()
       if(next.error||next.pending||next.phase==='finished'){
-        notice.textContent=next.pending?'Review the request above.':'Save originals before their temporary URLs expire. New requests use fal credits.'
+        notice.textContent=next.error?'Check your fal dashboard before retrying.':next.pending?'Review the request above.':'Save originals before their temporary URLs expire. New requests use fal credits.'
         break
       }
       render()
@@ -132,7 +185,8 @@ async function run(turn,data){
 $('#compose').onsubmit=e=>{
   e.preventDefault()
   if(!prompt.value.trim()||$('#send').disabled)return
+  if(mode.value==='print')return makePrint(prompt.value.trim())
   const turn={prompt:prompt.value.trim()}
   run(turn,{...turn,image:image.value.trim(),conversation:current.conversation})
 }
-render()
+openProject(projects[0]||{turns:[],mode:local?'fal':'print'})

@@ -16,3 +16,14 @@ textarea,input[type=url]{width:100%;resize:none}#compose div{display:flex;justif
 article{white-space:pre-wrap}img,video{display:block;width:100%;max-height:54vh;object-fit:contain;background:#eeeeea;border-radius:15px;margin-top:12px}a{color:#166749}
 label{display:block;padding:6px}article input[type=text]{border:1px solid #ccc;width:100%}
 @media(max-width:700px){body{flex-direction:column}aside{width:100%;padding:8px;display:flex;align-items:center;gap:8px;flex-shrink:0}strong,#new{margin:0;white-space:nowrap;font-size:15px;width:auto}nav{display:flex}nav button{max-width:135px}aside small,header{display:none}main{min-height:0}h1{margin-top:5vh}}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+select{border:1px solid #c4cec3;padding:8px 12px;background:#fffefa;color:#185e48;border-radius:24px;font:500 14px system-ui}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.sample{background:white;text-align:left;padding:6px;box-shadow:0 3px 16px #2038290c}
+.sample span{display:block;padding:6px;font-weight:500}
+canvas{display:block;width:100%;border-radius:9px}
+article canvas{width:auto;max-width:100%;max-height:43vh;margin:6px 0 12px}
+article button{margin:2px;font-size:14px}
+#send{margin-left:auto}
+@media(max-width:700px){main header{display:flex;font-size:13px;padding:10px}.gallery{gap:5px;margin-top:15px}.sample{padding:3px}.sample span{font-size:11px;padding:3px}article button{padding:8px}}
+@media(max-height:800px){main h1{margin-top:3vh}main section{padding-top:12px}.gallery{margin-top:14px}}

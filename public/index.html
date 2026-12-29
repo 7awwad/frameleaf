@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Frameleaf · Creative studio</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
 <body><aside><strong><i>◒</i> Frameleaf</strong><button id="new">＋ New project</button><small>RECENT PROJECTS</small><nav></nav></aside>
-<main><header>Creative studio <small>fal Agent</small></header>
+<main><header><span>Creative studio</span><select aria-label="Creative mode" id="mode"><option value="print">Poster lab · free</option><option value="fal">fal Agent · API</option></select></header>
 <section aria-live="polite"></section>
 <footer><form id="compose"><textarea aria-label="Creative brief" maxlength="3000" rows="3" placeholder="Describe your image or video, or ask for a change…" required></textarea>
 <input type="url" placeholder="Public HTTPS image URL" aria-label="Reference image" hidden>
 <div><button type="button" id="attach">＋ Reference image</button><button id="send">Create ↗</button></div></form>
-<p id="notice" role="status">Uses fal credits. History stays in this browser. Prompts and references go to fal.</p></footer></main></body></html>
+<p id="notice" role="status"></p></footer></main></body></html>
