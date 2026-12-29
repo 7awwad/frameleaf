@@ -7,7 +7,7 @@
 2. Direct uploads so private images need no public URL.
 3. Authenticated workspaces and quotas so teams can share work without sharing billing access.
 
-[One-page product note](PRODUCT.md) · [Open the hosted preview](https://frameleaf-7awwad.vercel.app)
+[One-page product note](PRODUCT.md) · [Open the hosted preview](https://frameleaf-7awwad.vercel.app) · [Watch the three-minute walkthrough](https://frameleaf-7awwad.vercel.app/Frameleaf.mp4)
 
 The public preview opens in Poster lab. Choose a scene and press Create, change its palette, then download a PNG. This mode uses deterministic Canvas drawing in your browser. It is separate from the AI pipeline. The hosted app does not collect keys or expose a funded endpoint. For the fal Agent workflow, use the local server below.
 
@@ -23,6 +23,6 @@ The browser posts to one local Node endpoint. The [fal Agent SDK](https://fal.ai
 
 Single-user development server only. Do not expose it publicly. A hosted deployment needs authentication, per-user ownership checks and rate limits. Closing a tab does not cancel a fal job.
 
-Run `npm test` for adapter, poster recipe and local HTTP tests. The agent tests use simulated responses, including a clarification followed by a video result. Live generation needs a separately funded key. The client asks fal for review before generation. Agent planning itself may still use credits.
+Run `npm test` for adapter, poster recipe, SDK and local HTTP tests. The SDK test uses the installed client and replaces only the network transport. The agent tests use simulated responses, including a clarification followed by a video result. Live generation needs a separately funded key. The client asks fal for review before generation. Agent planning itself may still use credits.
 
 AI disclosure — OpenAI Codex generated the implementation, tests and documentation and ran local checks.

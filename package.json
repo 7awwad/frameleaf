@@ -1,7 +1,7 @@
 {
   "name": "frameleaf",
   "version": "1.0.0",
-  "description": "",
+  "description": "Local fal Agent creative studio with a standalone browser poster lab",
   "scripts": {
     "test": "node --test",
     "start": "node --env-file-if-exists=.env server.js"
@@ -12,5 +12,5 @@
   "dependencies": {
     "@fal-ai/client": "1.11.0-alpha.4"
   },
-  "private": "true"
+  "private": true
 }
