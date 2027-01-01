@@ -13,7 +13,13 @@ The public preview opens in Poster lab. Choose a scene and press Create, change 
 
 ## Run locally
 
-Use Node 24.2+ and npm. Run `npm ci`. Create a local `.env` containing `FAL_KEY=your_key_here` with an AGENT-permission fal key and available credit. Optionally set PORT (default 3784). Run `npm start` and open http://127.0.0.1:3784. Restart after changing the environment. Never commit the key.
+Use Node.js 24.2+ and npm. The local workflow requires a fal key with AGENT permission and available credit.
+
+1. Run `npm ci` in the project directory.
+2. Create a `.env` file next to [package.json](package.json) and add `FAL_KEY=your_key_here`. Replace the placeholder with your key and keep the file out of Git.
+3. Run `npm start` and open <http://127.0.0.1:3784>. To use a different port, set `PORT` in `.env` before starting the server.
+
+If the app asks for an AGENT-enabled key after you’ve added it, restart the server. It reads `.env` at startup.
 
 Choose the teapot example and press Create. Answer any questions, inspect the returned image, then ask for softer lighting. Reopen the project after refreshing. Save important originals promptly. Generations and agent calls may cost money. The app does not enforce a dollar cap. Configure account spending limits before use.
 
